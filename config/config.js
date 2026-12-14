@@ -16,6 +16,15 @@ module.exports = {
   },
   production: {
     url: process.env.DB_URL,
-    dialect: "postgres"
+    dialect: "postgres",
+    dialectOptions:
+      process.env.nodeEnv === "production"
+        ? {
+            ssl: {
+              require: true,
+              rejectUnauthorized: false,
+            },
+          }
+        : {},
   }
-}
+  }

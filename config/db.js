@@ -12,6 +12,18 @@ require("dotenv").config();
 //   }
 // //);
 
-const sequelize = new Sequelize(process.env.DB_URL);
+const sequelize = new Sequelize(process.env.DB_URL, {
+  dialectOptions:
+      process.env.nodeEnv === "production"
+        ? {
+            ssl: {
+              require: true,
+              rejectUnauthorized: false,
+            },
+          }
+        : {},
+  },
+);
 
 module.exports = sequelize;
+
